@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg">
+        <div class="circle c-blue"></div>
+        <div class="circle c-violet"></div>
+        <div class="circle c-grey"></div>
+    </div>
+    <div id="bg-vignette"></div>
+    <navbar id="navigatipn">
+        <div id="logo">Portfolio</div>
+        <div id="options">
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <button id="hire-btn">View Resume</button>
+    </navbar>
+    <section id="hero">
+        <p id="hero-greeting">Hi, I'm</p>
+        <h1 id="hero-name">Paras Shelar</h1>
+        <p id="hero-aim">Aspiring Full-Stack Developer</p></br>
+        <p id="hero-tagline">An engineering student building a strong foundation in web development and working towards becoming a Full Stack Developer.</p>
+        <p id="hero-tech">Currently working with HTML, CSS, JavaScript and learning React and Java.</p>
+    </section>
+    <section id="cards">
+        <div class="card reveal">
+            <h3 class="card-title">⌨ Frontend</h3>
+            <p class="card-desc">Building responsive and interactive web interfaces using HTML, CSS and JavaScript.</p>
+        </div>
+        <div class="card reveal">
+            <h3 class="card-title">⚙ Backend</h3>
+            <p class="card-desc">Exploring server-side development, APIs and databases as I work towards full-stack development.</p>
+        </div>
+        <div class="card reveal">
+            <h3 class="card-title">▣ Tools</h3>
+            <p class="card-desc">Working with Git, VS Code and modern web workflows every day.</p>
+        </div>
+        <div class="card reveal">
+            <h3 class="card-title">✎ Learning</h3>
+            <p class="card-desc">Currently diving into React and advancing toward full-stack development.</p>
+        </div>
+    </section>
+    <div id="divider"></div>
+    <section id="about" class="reveal">
+        <h2 id="about-title">About Me</h2>
+        <div id="about-line"></div>
+        <div id="about-content">
+            <div id="about-card">
+                <h3 id="about-card-title">⌬ My Background</h3>
+                <p id="about-card-text">I'm an engineering student with a strong interest in web development and software engineering. I enjoy learning how things work behind the scenes and turning what I learn into practical projects.<br><br>My current focus is on strengthening my frontend development skills with HTML, CSS, JavaScript and React, while also learning Java and Data Structures & Algorithms to improve my programming and problem-solving abilities.<br><br>My long-term goal is to become a Full Stack Developer capable of building complete applications from intuitive user interfaces to reliable backend systems. I believe in learning by building, experimenting, and continuously improving with every project.</p>
+            </div>
+            <div id="right-cards">
+                <div class="right-card">
+                    <h3 class="right-card-title">◆ Education</h3>
+                    <p class="right-card-text">Currently pursuing a Bachelor's degree in Engineering, while building my skills in web development, programming and software development.</p>
+                </div>
+                <div class="right-card">
+                    <h3 class="right-card-title">◎ Current Focus</h3>
+                    <p class="right-card-text">Frontend development with HTML, CSS, JavaScript and React, plus Java and DSA for strong problem-solving.</p>
+                </div>
+                <div class="right-card">
+                    <h3 class="right-card-title">✧ Goal</h3>
+                    <p class="right-card-text">Becoming a Full Stack Developer, building complete applications end to end.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="divider"></div>
+    <section id="projects" class="reveal">
+        <h2 id="projects-title">Projects</h2>
+        <div id="projects-line"></div>
+        <div id="projects-grid">
+            <div class="project-card">
+                <h3 class="project-card-title">☁ Weather App</h3>
+                <p class="project-tech">HTML, CSS, JavaScript & REST API</p>
+                <img class="project-card-img" src="Images/Screenshot 2026-07-18 233414.png" alt="Weather App screenshot">
+                <p class="project-card-text">A responsive weather application built using HTML, CSS and JavaScript that fetches real-time weather data from the OpenWeatherMap API.</p>
+            </div>
+            <div class="project-card">
+                <h3 class="project-card-title">✎ JavaScript Quiz App</h3>
+                <p class="project-tech">HTML, CSS & JavaScript</p>
+                <img class="project-card-img" src="Images/Screenshot 2026-07-12 204220.png" alt="JavaScript Quiz App screenshot">
+                <p class="project-card-text">A simple and interactive quiz application built using HTML, CSS and JavaScript. Users can answer multiple-choice JavaScript questions, view their final score, and restart the quiz after completion.</p>
+            </div>
+            <div class="project-card">
+                <h3 class="project-card-title">☑ To-Do List</h3>
+                <p class="project-tech">HTML, CSS & JavaScript</p>
+                <img class="project-card-img" src="Images/Screenshot 2026-08-09 213928.png" alt="To-Do List screenshot">
+                <p class="project-card-text">A simple JavaScript project that allows users to create and manage a list of tasks.</p>
+            </div>
+            <div class="project-card">
+                <h3 class="project-card-title">? Guess The Number</h3>
+                <p class="project-tech">HTML, CSS & JavaScript</p>
+                <img class="project-card-img img-fit-top" src="Images/Screenshot 2026-08-09 221512.png" alt="Guess The Number screenshot">
+                <p class="project-card-text">A simple JavaScript project which lets the user to guess a randomly generated number in 10 attempts.</p>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="script.js"></script>
+</html>

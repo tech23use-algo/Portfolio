@@ -1,0 +1,581 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+body {
+    min-height: 100vh;
+    background: #020309;
+    position: relative;
+    cursor: default;
+}
+
+a, button {
+    cursor: default;
+}
+
+#bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    overflow: hidden;
+    background: radial-gradient(ellipse 45% 35% at 50% 50%, #060f28 0%, #02061a 25%, #010002 50%, #000 100%);
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    transition: opacity 0.8s ease, box-shadow 0.8s ease;
+}
+
+#bg.active .circle {
+    box-shadow: 0 0 60px rgba(70, 110, 200, 0.25);
+}
+
+.c-blue {
+    width: 340px;
+    height: 340px;
+    top: 12%;
+    left: 8%;
+    background: rgba(12, 35, 92, 0.15);
+    box-shadow: inset 0 0 80px rgba(20, 50, 130, 0.15), 0 0 50px rgba(12, 35, 92, 0.1);
+    animation: drift-blue 22s ease-in-out infinite;
+}
+
+.c-violet {
+    width: 220px;
+    height: 220px;
+    top: 56%;
+    right: 10%;
+    background: rgba(44, 20, 95, 0.13);
+    box-shadow: inset 0 0 60px rgba(70, 30, 140, 0.12), 0 0 45px rgba(44, 20, 95, 0.1);
+    animation: drift-violet 26s ease-in-out infinite;
+}
+
+.c-grey {
+    width: 480px;
+    height: 480px;
+    bottom: 6%;
+    left: 38%;
+    background: rgba(38, 46, 60, 0.1);
+    box-shadow: inset 0 0 100px rgba(60, 72, 92, 0.1), 0 0 55px rgba(38, 46, 60, 0.08);
+    animation: drift-grey 20s ease-in-out infinite;
+}
+
+#bg-vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@keyframes drift-blue {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(60px, 50px) scale(1.08); }
+}
+
+@keyframes drift-violet {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-70px, -40px) scale(1.12); }
+}
+
+@keyframes drift-grey {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -60px) scale(1.06); }
+}
+
+#navigatipn {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    z-index: 100;
+    transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navigatipn.scrolled {
+    padding: 10px 32px;
+    background: rgba(10, 12, 28, 0.65);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+#options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#options a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: color 0.25s ease, background 0.25s ease, text-shadow 0.25s ease;
+}
+
+#options a:hover {
+    color: #7aa2ff;
+    background: rgba(58, 90, 190, 0.12);
+    text-shadow: 0 0 10px rgba(70, 110, 220, 0.8);
+}
+
+#hire-btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e8f0ff;
+    background: linear-gradient(135deg, #1e3a8a, #3b1d7a);
+    border: 1px solid rgba(120, 150, 255, 0.25);
+    border-radius: 12px;
+    padding: 10px 22px;
+    box-shadow: 0 0 18px rgba(30, 60, 140, 0.45);    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+#hire-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    filter: brightness(1.2);
+    box-shadow: 0 0 30px rgba(55, 90, 200, 0.7);
+}
+
+@media (max-width: 700px) {
+    #navigatipn {
+        padding: 10px 20px;
+    }
+    #navigatipn.scrolled {
+        padding: 8px 20px;
+    }
+    #options a {
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+    #logo {
+        font-size: 18px;
+    }
+    #hire-btn {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+}
+
+#hero {
+    min-height: 72vh;
+    margin-top: 50px;
+    margin-bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 140px 6vw 0;
+    color: #ffffff;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#hero > * {
+    opacity: 0;
+    animation: fade-up 0.5s ease forwards;
+}
+
+#hero > *:nth-child(1) { animation-delay: 0.05s; }
+#hero > *:nth-child(2) { animation-delay: 0.12s; }
+#hero > *:nth-child(3) { animation-delay: 0.19s; }
+#hero > *:nth-child(4) { animation-delay: 0.26s; }
+#hero > *:nth-child(5) { animation-delay: 0.33s; }
+
+#hero-greeting {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    padding-left: 6px;
+}
+
+#hero-aim {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: rgb(246, 243, 243);
+    margin: 0;
+    padding-left: 6px;
+}
+
+#hero-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #ffffff 0%, #9db4ff 60%, #4a6dd8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 80px rgba(70, 110, 220, 0.35);
+}
+
+#hero-greeting {
+    margin-bottom: 0;
+}
+
+#hero-tagline {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    padding-left: 6px;
+    margin-top: 4px;
+    max-width: 600px;
+}
+
+#hero-tech {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    padding-left: 6px;
+    margin-top: 2px;
+    max-width: 600px;
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 6vw 120px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.reveal {
+    opacity: 0;
+    animation: fade-up 0.5s ease forwards;
+}
+
+.reveal:nth-child(1) { animation-delay: 0.05s; }
+.reveal:nth-child(2) { animation-delay: 0.12s; }
+.reveal:nth-child(3) { animation-delay: 0.19s; }
+.reveal:nth-child(4) { animation-delay: 0.26s; }
+.reveal:nth-child(5) { animation-delay: 0.33s; }
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 26px 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background: rgba(60, 90, 190, 0.12);
+    border-color: rgba(110, 150, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(40, 70, 160, 0.35);
+}
+
+.card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c6d4ff;
+    margin: 0 0 10px;
+}
+
+.card-desc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    #cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    #cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+#divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(110, 150, 255, 0.35), transparent);
+}
+
+#about {
+    text-align: left;
+    padding: 80px 6vw;
+}
+
+#about-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #9db4ff 60%, #4a6dd8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+#about-line {
+    width: 140px;
+    height: 3px;
+    margin: 8px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #4a6dd8, #9db4ff, #4a6dd8, transparent);
+}
+
+#about-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+#about-card,
+.right-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#about-card {
+    width: min(420px, 100%);
+    min-height: 480px;
+    padding: 36px 32px;
+}
+
+#right-cards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.right-card {
+    flex: 1;
+    padding: 24px 28px;
+}
+
+.right-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.right-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c6d4ff;
+    margin: 0 0 10px;
+}
+
+.right-card-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    max-width: 90%;
+}
+
+#about-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c6d4ff;
+    margin: 0 0 16px;
+}
+
+#about-card-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    #about-content {
+        flex-direction: column;
+    }
+
+    #right-cards {
+        width: 100%;
+    }
+}
+
+#projects {
+    text-align: left;
+    padding: 80px 6vw;
+}
+
+#projects-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #9db4ff 60%, #4a6dd8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+#projects-line {
+    width: 140px;
+    height: 3px;
+    margin: 8px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #4a6dd8, #9db4ff, #4a6dd8, transparent);
+}
+
+#projects-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 28px;
+    width: 100%;
+}
+
+.project-tech {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #9db4ff;
+    text-align: center;
+    text-transform: uppercase;
+    margin: -6px 0 16px;
+}
+
+.project-card-img {
+    display: block;
+    width: 65%;
+    margin: 0 auto 20px;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card-img.img-fit-top {
+    width: 65%;
+    aspect-ratio: 1.9 / 1;
+    object-fit: cover;
+    object-position: 50% 100%;
+}
+
+.project-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c6d4ff;
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+.project-card-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 20px auto 0;
+    max-width: 85%;
+    text-align: center;
+}
+
