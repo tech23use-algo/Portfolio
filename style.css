@@ -579,3 +579,31 @@ a, button {
     text-align: center;
 }
 
+.project-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.project-link {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e8f0ff;
+    background: linear-gradient(135deg, #1e3a8a, #3b1d7a);
+    border: 1px solid rgba(120, 150, 255, 0.25);
+    border-radius: 12px;
+    padding: 10px 24px;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(30, 60, 140, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.project-link:hover {
+    transform: translateY(-2px) scale(1.04);
+    filter: brightness(1.2);
+    box-shadow: 0 0 30px rgba(55, 90, 200, 0.7);
+}
+

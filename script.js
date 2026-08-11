@@ -18,6 +18,13 @@ function updateNavbar() {
     }
 }
 
+const hireBtn = document.getElementById('hire-btn');
+if (hireBtn) {
+    hireBtn.addEventListener('click', () => {
+        window.open('Paras_Shelar_Resume.pdf', '_blank');
+    });
+}
+
 document.querySelectorAll('#options a').forEach(link => {
     link.addEventListener('click', (e) => {
         if (link.getAttribute('href') === '#home') {
