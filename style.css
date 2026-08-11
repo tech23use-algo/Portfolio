@@ -167,6 +167,8 @@ a, button {
     border: 1px solid rgba(120, 150, 255, 0.25);
     border-radius: 12px;
     padding: 10px 22px;
+    text-decoration: none;
+    display: inline-block;
     box-shadow: 0 0 18px rgba(30, 60, 140, 0.45);    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
